@@ -1,5 +1,6 @@
 <template>
-  <div class="grid grid-cols-2 gap-4">
+  <div class="flex flex-col gap-4">
+    <div class="grid grid-cols-2 gap-4">
     <!-- Quiz Panel -->
     <div class="bg-gray-900 rounded-xl p-4">
       <h3 class="text-amber-300 font-bold mb-3">听音/看码 猜字符</h3>
@@ -10,7 +11,7 @@
       </div>
       <div v-else class="flex flex-col items-center gap-4">
         <div class="text-8xl font-bold text-amber-400">{{ store.quizChar }}</div>
-        <button @click="store.playMorse(MORSE_TABLE[store.quizChar])" :disabled="store.isPlaying"
+        <button @click="store.playMorse(MORSE_TABLE[store.quizChar], store.quizChar)" :disabled="store.isPlaying"
           class="bg-green-600 px-4 py-2 rounded hover:bg-green-500 disabled:opacity-50">
           {{ store.isPlaying ? '播放中...' : '🔊 播放音频' }}
         </button>
@@ -54,12 +55,15 @@
         </div>
       </div>
     </div>
+    </div>
+    <RhythmPrompt />
   </div>
 </template>
 
 <script setup lang="ts">
 import { useMorseStore } from '../store/morse'
 import { MORSE_TABLE } from '../utils/morse-code'
+import RhythmPrompt from './RhythmPrompt.vue'
 
 const store = useMorseStore()
 </script>
